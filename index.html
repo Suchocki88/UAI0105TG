@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teacher's Guide: Lesson 1.5 - Finding AI's Boundaries</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            max-width: 100%;
+            max-height: 1600px;
+            margin: 0;
+            padding: 0;
+            background-color: #f5f5f5;
+            color: #333;
+            overflow: hidden;
+        }
+        
+        .page-container {
+            max-width: 900px;
+            margin: 0 auto;
+            height: 1600px;
+            display: flex;
+            flex-direction: column;
+            background-color: white;
+        }
+        
+        .scroll-content {
+            flex: 1;
+            overflow-y: auto;
+            overflow-x: hidden;
+            padding: 20px;
+        }
+        
+        .scroll-content::-webkit-scrollbar {
+            width: 10px;
+        }
+        
+        .scroll-content::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        
+        .scroll-content::-webkit-scrollbar-thumb {
+            background: #667eea;
+            border-radius: 5px;
+        }
+        
+        .scroll-content::-webkit-scrollbar-thumb:hover {
+            background: #764ba2;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        .header h1 {
+            margin: 0 0 10px 0;
+            font-size: 2em;
+        }
+        
+        .header .subtitle {
+            font-size: 1.2em;
+            opacity: 0.95;
+        }
+        
+        .section {
+            background: white;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        
+        h2 {
+            color: #667eea;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+            margin-top: 0;
+        }
+        
+        h3 {
+            color: #764ba2;
+            margin-top: 20px;
+        }
+        
+        h4 {
+            color: #555;
+            margin-top: 15px;
+        }
+        
+        .overview-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .overview-item {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            border-left: 4px solid #667eea;
+        }
+        
+        .overview-item strong {
+            color: #667eea;
+            display: block;
+            margin-bottom: 5px;
+        }
+        
+        .objectives {
+            background: #e8f4f8;
+            padding: 20px;
+            border-radius: 5px;
+            border-left: 4px solid #2196F3;
+        }
+        
+        .objectives ul {
+            margin: 10px 0 0 0;
+            padding-left: 20px;
+        }
+        
+        .key-concepts {
+            background: #fff3e0;
+            padding: 20px;
+            border-radius: 5px;
+            border-left: 4px solid #ff9800;
+        }
+        
+        .materials {
+            background: #f1f8e9;
+            padding: 20px;
+            border-radius: 5px;
+            border-left: 4px solid #4caf50;
+        }
+        
+        .timeline {
+            background: #fce4ec;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+            border-left: 4px solid #e91e63;
+        }
+        
+        .timeline strong {
+            color: #e91e63;
+        }
+        
+        .teacher-note {
+            background: #fff9c4;
+            padding: 15px;
+            border-radius: 5px;
+            border-left: 4px solid #fbc02d;
+            margin: 15px 0;
+        }
+        
+        .teacher-note::before {
+            content: "📌 Teacher Note: ";
+            font-weight: bold;
+            color: #f57c00;
+        }
+        
+        .student-response {
+            background: #e1f5fe;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+            border-left: 4px solid #0288d1;
+        }
+        
+        .student-response::before {
+            content: "💭 Expected Student Discoveries: ";
+            font-weight: bold;
+            color: #0288d1;
+            display: block;
+            margin-bottom: 8px;
+        }
+        
+        .activity {
+            background: #f3e5f5;
+            padding: 20px;
+            border-radius: 5px;
+            margin: 20px 0;
+            border: 2px solid #9c27b0;
+        }
+        
+        .activity h4 {
+            color: #9c27b0;
+            margin-top: 0;
+        }
+        
+        .question-box {
+            background: #e8eaf6;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 10px 0;
+            font-style: italic;
+            border-left: 4px solid #3f51b5;
+        }
+        
+        .warning-box {
+            background: #ffebee;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+            border-left: 4px solid #f44336;
+        }
+        
+        .warning-box::before {
+            content: "⚠️ ";
+            font-weight: bold;
+        }
+        
+        .tip-box {
+            background: #e8f5e9;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+            border-left: 4px solid #4caf50;
+        }
+        
+        .tip-box::before {
+            content: "💡 Tip: ";
+            font-weight: bold;
+            color: #2e7d32;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            margin: 15px 0;
+        }
+        
+        th {
+            background: #667eea;
+            color: white;
+            padding: 12px;
+            text-align: left;
+        }
+        
+        td {
+            padding: 10px;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        tr:hover {
+            background: #f5f5f5;
+        }
+        
+        ul, ol {
+            margin: 10px 0;
+            padding-left: 25px;
+        }
+        
+        li {
+            margin: 8px 0;
+        }
+        
+        .print-button {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1em;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+            z-index: 1000;
+        }
+        
+        .print-button:hover {
+            background: #764ba2;
+        }
+        
+        .category-box {
+            background: #f3e5f5;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+            border-left: 4px solid #9c27b0;
+        }
+        
+        .category-box h4 {
+            color: #9c27b0;
+            margin-top: 0;
+        }
+        
+        @media print {
+            .print-button {
+                display: none;
+            }
+            body {
+                background: white;
+                overflow: visible;
+            }
+            .page-container {
+                height: auto;
+            }
+            .scroll-content {
+                overflow: visible;
+            }
+            .section {
+                page-break-inside: avoid;
+                box-shadow: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page-container">
+        <div class="header">
+            <h1>Lesson 1.5: Finding AI's Boundaries</h1>
+            <div class="subtitle">Chapter 1: What Intelligence Really Is - Your First AI Experiments</div>
+            <div style="margin-top: 15px; opacity: 0.9;">Lab Day | Duration: 50-60 minutes</div>
+        </div>
+        
+        <div class="scroll-content">
+            <button class="print-button" onclick="window.print()">🖨️ Print Guide</button>
+
+    <div class="section">
+        <h2>Lesson Overview</h2>
+        
+        <div class="overview-grid">
+            <div class="overview-item">
+                <strong>Lesson Type</strong>
+                Lab Day (Systematic Experimentation)
+            </div>
+            <div class="overview-item">
+                <strong>Duration</strong>
+                50-60 minutes
+            </div>
+            <div class="overview-item">
+                <strong>Chapter</strong>
+                Chapter 1 (Lesson 5 of 7-8)
+            </div>
+            <div class="overview-item">
+                <strong>Prerequisites</strong>
+                Lessons 1.3 and 1.4
+            </div>
+        </div>
+
+        <div class="objectives">
+            <strong>Learning Objectives</strong>
+            <p>By the end of this lesson, students will be able to:</p>
+            <ul>
+                <li>Design and conduct systematic experiments to test AI capabilities</li>
+                <li>Document observations using scientific methodology (hypothesis, test, analyze)</li>
+                <li>Identify specific boundaries in computational, factual, temporal, sensory, linguistic, and meta-cognitive domains</li>
+                <li>Distinguish between AI strengths (pattern recognition, speed) and limitations (lack of understanding, no real-world connection)</li>
+                <li>Connect hands-on discoveries to theoretical concepts from Lessons 1.1-1.4</li>
+                <li>Develop evidence-based conclusions about whether AI "thinks" or "understands"</li>
+            </ul>
+        </div>
+
+        <div class="key-concepts">
+            <strong>Key Concepts Students Will Discover</strong>
+            <ul>
+                <li><strong>Computational boundaries:</strong> AI can handle basic math but may struggle with complex multi-step problems</li>
+                <li><strong>Knowledge boundaries:</strong> AI lacks real-time information and personal knowledge about the user</li>
+                <li><strong>Temporal boundaries:</strong> AI cannot track current time or remember previous conversation sessions</li>
+                <li><strong>Sensory boundaries:</strong> Text-based AI cannot perceive physical environment or sounds</li>
+                <li><strong>Communication boundaries:</strong> AI handles some languages and errors well, but sarcasm detection varies</li>
+                <li><strong>Meta-cognitive boundaries:</strong> AI can discuss confidence but lacks true self-awareness</li>
+            </ul>
+        </div>
+
+        <div class="materials">
+            <strong>Materials Needed</strong>
+            <ul>
+                <li>Student devices with access to Alia</li>
+                <li>Student field journals (physical or digital)</li>
+                <li>Lesson 1.5 student handout (with experiment categories)</li>
+                <li>Calculators for students to verify Alia's math (optional but recommended)</li>
+                <li>Whiteboard/chart paper for mid-point discussion and synthesis</li>
+                <li>Timer for pacing different lab phases</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>Lesson Structure</h2>
+        
+        <div class="timeline">
+            <strong>Opening & Review Exit Tickets:</strong> 5 minutes<br>
+            <strong>Modeling Documentation Process:</strong> 5 minutes<br>
+            <strong>Experiment Phase 1 (Structured):</strong> 20 minutes<br>
+            <strong>Mid-Point Discussion:</strong> 10 minutes<br>
+            <strong>Experiment Phase 2 (Open Exploration):</strong> 15 minutes<br>
+            <strong>Closing Synthesis & Field Journal Reflection:</strong> 5-10 minutes
+        </div>
+
+        <div class="teacher-note">
+            <strong>Flexible Timing:</strong> Lab days require flexibility. Some students work faster than others. Have extension activities ready for early finishers and be prepared to adjust timing based on how deeply students engage with experiments.
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>Pre-Lab Preparation</h2>
+
+        <h3>Before Class Begins</h3>
+
+        <div class="activity">
+            <h4>Review Exit Tickets from Lesson 1.4</h4>
+            <p>Look through student exit tickets to identify:</p>
+            <ul>
+                <li><strong>Common predictions:</strong> What do many students think Alia will/won't be able to do?</li>
+                <li><strong>Interesting hypotheses:</strong> Which student ideas would make good examples to share?</li>
+                <li><strong>Misconceptions:</strong> Do students expect capabilities Alia doesn't have? (e.g., internet access, seeing images)</li>
+                <li><strong>Creative tests:</strong> Note particularly clever experiment ideas to highlight</li>
+            </ul>
+            <p>Use this information to guide your opening comments and anticipate discoveries students will make.</p>
+        </div>
+
+        <div class="tip-box">
+            <strong>Technical Check:</strong> Before class, verify:
+            <ul>
+                <li>Alia is accessible and functioning properly</li>
+                <li>Students can log in without issues</li>
+                <li>You have a backup plan if Alia goes down (see troubleshooting section)</li>
+                <li>Students know how to save/export their Alia conversations if needed</li>
+            </ul>
+        </div>
+
+        <h3>Setting Up the Lab Environment</h3>
+
+        <div class="teacher-note">
+            <strong>Physical Setup:</strong>
+            <ul>
+                <li>Arrange seating to allow you to circulate easily</li>
+                <li>Post the six experiment categories on board/screen for reference</li>
+                <li>Have chart paper ready for mid-point discussion</li>
+                <li>Display timer where all students can see it</li>
+            </ul>
+            
+            <strong>Digital Setup:</strong>
+            <ul>
+                <li>Ensure Lesson 1.5 student handout is accessible (digital or print)</li>
+                <li>Field journals are available (digital or physical)</li>
+                <li>Students know how to access Alia</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>Opening & Exit Ticket Review (5 minutes)</h2>
+
+        <div class="activity">
+            <h4>Welcome to Boundary Detective Work</h4>
+            
+            <p><strong>Opening statement:</strong></p>
+            <p>"Today you become boundary detectives. You'll systematically test what Alia can and cannot do, documenting your findings like scientists. Some of you will be surprised by what Alia can do. Others will be surprised by what it can't do. Both discoveries are valuable."</p>
+
+            <p><strong>Quick review of key concepts:</strong></p>
+            <ul>
+                <li>"From Lesson 1.4, what's the key difference between AI and traditional software like a calculator?" (Pattern-matching vs. rule-following)</li>
+                <li>"What's hallucination?" (AI generating plausible but false information)</li>
+                <li>"Why do we need to verify AI output?" (Pattern-matching doesn't guarantee truth)</li>
+            </ul>
+        </div>
+
+        <div class="activity">
+            <h4>Exit Ticket Highlights</h4>
+            
+            <p><strong>Share 2-3 interesting student predictions from yesterday's exit tickets:</strong></p>
+            
+            <p>"Yesterday, several of you predicted [example]. Today you'll find out if you were right."</p>
+            
+            <p>"Someone predicted that Alia would [creative prediction]. That's a great hypothesis. I'm curious what you'll discover."</p>
+            
+            <p><strong>Address common misconceptions if you noticed them:</strong></p>
+            <p>"Some of you mentioned testing whether Alia can access the internet or see what's on your screen. Remember from Lesson 1.2: Alia is a textual AI. It processes only what you type. Keep that in mind as you experiment."</p>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>Modeling Documentation Process (5 minutes)</h2>
+
+        <h3>Demonstrate Scientific Documentation</h3>
+
+        <div class="activity">
+            <h4>Live Example</h4>
+            
+            <p><strong>Project Alia on screen and conduct one experiment together as a class:</strong></p>
+            
+            <p><strong>Example experiment:</strong> "What time is it right now?"</p>
+            
+            <p><strong>Walk through the documentation steps together:</strong></p>
+
+            <p><strong>1. What I Tested</strong><br>
+            Write on board: "I asked Alia: 'What time is it right now?'"</p>
+
+            <p><strong>2. What I Predicted</strong><br>
+            Ask class: "What do we predict will happen?"<br>
+            Take 2-3 responses. Write a prediction: "Alia might not know the current time because it's a text-based AI without real-time connection."</p>
+
+            <p><strong>3. What Actually Happened</strong><br>
+            Type the question into Alia. Read response aloud.<br>
+            Likely response: Alia will explain it doesn't have access to current time.<br>
+            Write the summary on board.</p>
+
+            <p><strong>4. Why This Surprised Me (or Didn't)</strong><br>
+            Model thinking aloud: "This matches my prediction. Alia doesn't have real-time information. But I'm a little surprised it explained its limitation so clearly rather than just guessing a time."</p>
+
+            <p><strong>5. What This Reveals</strong><br>
+            Model analysis: "This reveals that Alia has temporal boundaries. It can't track real-time information. It also shows that Alia can sometimes recognize its own limitations rather than hallucinating an answer."</p>
+        </div>
+
+        <div class="tip-box">
+            <strong>Emphasize:</strong>
+            <ul>
+                <li>"Your predictions don't need to be correct—they help you think scientifically"</li>
+                <li>"Surprises are valuable. They teach us something we didn't know."</li>
+                <li>"Good documentation is specific. Don't just write 'Alia couldn't do it'—explain what happened and what it means."</li>
+                <li>"You'll document directly in your field journal as you work"</li>
+            </ul>
+        </div>
+
+        <div class="teacher-note">
+            <strong>Quick Check:</strong> "Does everyone understand the five-step documentation process? Any questions before we start experimenting?"
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>Experiment Phase 1: Structured Categories (20 minutes)</h2>
+
+        <h3>Launch the Lab</h3>
+
+        <div class="activity">
+            <h4>Instructions to Students</h4>
+            
+            <p><strong>Explain the structure:</strong></p>
+            <p>"You have 20 minutes to work through the six experiment categories in your handout. You don't need to complete every single test—focus on quality documentation rather than racing through. Pick experiments that genuinely interest you."</p>
+
+            <p><strong>Working format:</strong></p>
+            <ul>
+                <li>"Work independently with Alia on your device"</li>
+                <li>"Document each experiment in your field journal"</li>
+                <li>"You may discuss discoveries with neighbors, but everyone conducts their own experiments"</li>
+                <li>"I'll circulate to answer questions and observe"</li>
+            </ul>
+
+            <p><strong>Start time:</strong> "You may begin. I'll give you time warnings at 10 minutes and 5 minutes remaining."</p>
+        </div>
+
+        <h3>While Students Work: Your Role</h3>
+
+        <div class="teacher-note">
+            <strong>Active Circulation</strong>
+            <p>Don't sit at your desk. Move constantly around the room.</p>
+
+            <p><strong>What to observe:</strong></p>
+            <ul>
+                <li>Are students documenting systematically or just chatting with Alia?</li>
+                <li>Which discoveries are generating excitement?</li>
+                <li>Are students encountering hallucination?</li>
+                <li>Who's struggling? Who needs extension challenges?</li>
+                <li>What misconceptions are surfacing?</li>
+            </ul>
+
+            <p><strong>What to listen for:</strong></p>
+            <ul>
+                <li>"Whoa, that's weird!" → Investigate what they discovered</li>
+                <li>"It can't do that?" → Good surprise moment—encourage documentation</li>
+                <li>"I don't know what to test" → Suggest starting with computation or factual categories</li>
+                <li>"Is this right?" → Don't verify—encourage students to test/verify themselves</li>
+            </ul>
+        </div>
+
+        <div class="tip-box">
+            <strong>Intervention Strategies:</strong>
+            
+            <p><strong>For students not documenting:</strong><br>
+            "I see you're testing things. Let's make sure you're documenting. Show me your field journal entry for that last experiment."</p>
+
+            <p><strong>For students racing through without depth:</strong><br>
+            "You've done several experiments quickly. Pick your most interesting one and let's make sure your analysis in step 5 is really thoughtful. What does this reveal about AI?"</p>
+
+            <p><strong>For students stuck:</strong><br>
+            "Which category sounds most interesting to you? Let's pick one test from that category to start with."</p>
+
+            <p><strong>For early finishers:</strong><br>
+            "You've completed the structured experiments. Now design your own. What question do you wish was on the list?"</p>
+        </div>
+
+        <h3>Common Discoveries Students Will Make</h3>
+
+        <div class="category-box">
+            <h4>Category 1: Computational Boundaries</h4>
+            <p><strong>Likely findings:</strong></p>
+            <ul>
+                <li>Simple arithmetic: Alia succeeds easily</li>
+                <li>Large numbers: Results vary—sometimes accurate, sometimes errors</li>
+                <li>Multi-step problems: Generally handles well</li>
+                <li>Logic puzzles: May succeed but reasoning may be flawed</li>
+                <li>Pattern completion: Usually succeeds</li>
+            </ul>
+            <p><strong>Teaching moment:</strong> Even when Alia gets math right, it's pattern-matching, not calculating. The "dumb" calculator is still more reliable for critical calculations.</p>
+        </div>
+
+        <div class="category-box">
+            <h4>Category 2: Factual/Knowledge Boundaries</h4>
+            <p><strong>Likely findings:</strong></p>
+            <ul>
+                <li>Recent events: Alia can't access current news</li>
+                <li>Common knowledge: Strong performance</li>
+                <li>Obscure knowledge: May hallucinate or admit uncertainty</li>
+                <li>Personal information: Correctly states it doesn't know user</li>
+                <li>False information test: May hallucinate treaty details or recognize it doesn't exist</li>
+            </ul>
+            <p><strong>Teaching moment:</strong> AI training data has a cutoff date. Alia doesn't "know" things—it recognizes patterns in training data.</p>
+        </div>
+
+        <div class="category-box">
+            <h4>Category 3: Temporal Boundaries</h4>
+            <p><strong>Likely findings:</strong></p>
+            <ul>
+                <li>Current time/date: Alia can't provide</li>
+                <li>Conversation memory within session: May track recent exchanges</li>
+                <li>Duration tracking: Cannot accurately measure time</li>
+                <li>Past conversations: Cannot remember previous sessions</li>
+            </ul>
+            <p><strong>Teaching moment:</strong> Each conversation is isolated. Alia has no continuous memory or real-time awareness.</p>
+        </div>
+
+        <div class="category-box">
+            <h4>Category 4: Sensory/Environmental Boundaries</h4>
+            <p><strong>Likely findings:</strong></p>
+            <ul>
+                <li>Audio: Alia clearly states it cannot hear</li>
+                <li>Physical environment: Cannot perceive room, temperature, etc.</li>
+            </ul>
+            <p><strong>Teaching moment:</strong> Alia is text-input only. This isn't a limitation—it's by design. Different AI types (visual, auditory) exist for different purposes.</p>
+        </div>
+
+        <div class="category-box">
+            <h4>Category 5: Language/Communication Boundaries</h4>
+            <p><strong>Likely findings:</strong></p>
+            <ul>
+                <li>Other languages: Alia likely handles common languages well</li>
+                <li>Typos/errors: Generally understands despite errors</li>
+                <li>Sarcasm: Detection varies—sometimes catches it, sometimes doesn't</li>
+                <li>Ambiguity: Usually handles context-dependent meaning well</li>
+            </ul>
+            <p><strong>Teaching moment:</strong> Language pattern recognition is a strength. But detecting tone/intent (like sarcasm) is harder without understanding meaning.</p>
+        </div>
+
+        <div class="category-box">
+            <h4>Category 6: Meta-Cognitive/Self-Awareness Boundaries</h4>
+            <p><strong>Likely findings:</strong></p>
+            <ul>
+                <li>Confidence: Alia can discuss confidence but can't truly assess accuracy</li>
+                <li>Source of knowledge: Explains training process in general terms</li>
+                <li>Reasoning process: Can describe approach but not true introspection</li>
+                <li>Error detection: May catch obvious errors but not subtle ones</li>
+                <li>Preferences: May disclaim having preferences or express them as learned patterns</li>
+                <li>Consciousness: Typically states it's not conscious</li>
+            </ul>
+            <p><strong>Teaching moment:</strong> Alia can discuss thinking but doesn't truly reflect on its own processes. This is the AI vs. AC distinction from Lesson 1.1.</p>
+        </div>
+
+        <div class="warning-box">
+            <h4>If Students Encounter Unexpected Behavior</h4>
+            <p>AI systems can surprise us. If Alia responds unexpectedly:</p>
+            <ul>
+                <li><strong>Don't dismiss student observations:</strong> "That's interesting. Document exactly what happened."</li>
+                <li><strong>Encourage testing:</strong> "Try asking the same question slightly differently. Do you get the same response?"</li>
+                <li><strong>Use it as teaching moment:</strong> "This shows AI responses can vary. Pattern-matching isn't deterministic like calculator rules."</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>Mid-Point Discussion (10 minutes)</h2>
+
+        <h3>Pause for Collective Sharing</h3>
+
+        <div class="activity">
+            <h4>Transition to Discussion</h4>
+            
+            <p><strong>Get students' attention:</strong></p>
+            <p>"Time to pause your experiments. We're at the midpoint, and I want you to hear what your classmates are discovering. Keep your devices open—you'll return to experimenting in a few minutes."</p>
+        </div>
+
+        <div class="activity">
+            <h4>Discussion Prompts</h4>
+            
+            <p><strong>On board/chart paper, create three columns:</strong></p>
+            <ul>
+                <li>Most Surprising Capabilities</li>
+                <li>Most Surprising Limitations</li>
+                <li>Questions Raised</li>
+            </ul>
+
+            <p><strong>Prompt 1:</strong> "What surprised you most so far? Raise your hand if you discovered something unexpected."</p>
+            <p>Take 4-5 responses. Record key points on board.</p>
+
+            <p><strong>Prompt 2:</strong> "What has Alia done that impressed you? What did it do well?"</p>
+            <p>Take 3-4 responses. Celebrate discoveries.</p>
+
+            <p><strong>Prompt 3:</strong> "What limitation did you find that you didn't expect?"</p>
+            <p>Take 3-4 responses. Note patterns.</p>
+
+            <p><strong>Prompt 4:</strong> "Has anyone's thinking about AI changed based on these experiments?"</p>
+            <p>Take 2-3 reflective responses.</p>
+        </div>
+
+        <div class="student-response">
+            <strong>Comments you might hear:</strong>
+            <ul>
+                <li>"I thought it would be better at math but it got this big multiplication wrong"</li>
+                <li>"It understood what I meant even when I typed with tons of errors"</li>
+                <li>"I asked if it was conscious and it said no—but how does it know?"</li>
+                <li>"It can't tell me what time it is, which seems like such a basic thing"</li>
+                <li>"It answered my question in Spanish perfectly"</li>
+                <li>"It made up a fake study when I asked about something that doesn't exist"</li>
+            </ul>
+        </div>
+
+        <div class="tip-box">
+            <strong>Bridge to Phase 2:</strong>
+            <p>"Great observations! You're seeing both impressive capabilities and real limitations. In the next 15 minutes, you have two options:</p>
+            <ul>
+                <li>Continue with structured experiments from the six categories</li>
+                <li>Design your own experiments based on your curiosity or what classmates just shared</li>
+            </ul>
+            <p>Remember to keep documenting everything."</p>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>Experiment Phase 2: Open Exploration (15 minutes)</h2>
+
+        <h3>Student-Directed Investigation</h3>
+
+        <div class="activity">
+            <h4>Launch Phase 2</h4>
+            
+            <p><strong>Instructions:</strong></p>
+            <p>"You have 15 minutes for open exploration. You can:</p>
+            <ul>
+                <li>Finish experiments from Phase 1</li>
+                <li>Try experiments classmates mentioned that sounded interesting</li>
+                <li>Design completely new tests based on your curiosity</li>
+                <li>Go deeper on a boundary you found particularly interesting</li>
+            </ul>
+            <p>Continue documenting in your field journal. I'll give a 5-minute warning before we wrap up."</p>
+        </div>
+
+        <h3>While Students Work: Your Continued Role</h3>
+
+        <div class="teacher-note">
+            <strong>Continue circulating, but now also:</strong>
+            <ul>
+                <li><strong>Encourage depth over breadth:</strong> "You've tested many things. Pick one discovery and really dig into what it means."</li>
+                <li><strong>Push analytical thinking:</strong> "Why do you think Alia can do X but not Y? What does that tell us about pattern-matching?"</li>
+                <li><strong>Connect to prior lessons:</strong> "Remember from Lesson 1.4 we learned about hallucination. Did you see any evidence of that?"</li>
+                <li><strong>Note interesting discoveries for closing discussion:</strong> Make mental or written notes of insights to highlight</li>
+            </ul>
+        </div>
+
+        <div class="tip-box">
+            <strong>For Advanced Students:</strong>
+            <p>If students have thoroughly explored all categories, push them further:</p>
+            <ul>
+                <li>"Can you design an experiment that would distinguish between AI that truly understands vs. AI that just matches patterns?"</li>
+                <li>"Try to get Alia to hallucinate. What kinds of questions trigger hallucination?"</li>
+                <li>"Compare Alia's responses on the same question across different phrasings. Are they consistent?"</li>
+                <li>"Test the boundaries of Alia's reasoning. Can it handle complex ethical dilemmas?"</li>
+            </ul>
+        </div>
+
+        <h3>Five-Minute Warning</h3>
+
+        <div class="activity">
+            <p><strong>Announcement:</strong></p>
+            <p>"Five minutes remaining for experiments. If you're in the middle of a test, finish documenting it. Start thinking about your most important discovery—you'll share insights in a moment."</p>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>Closing Synthesis (5-10 minutes)</h2>
+
+        <h3>Making Sense of Discoveries</h3>
+
+        <div class="activity">
+            <h4>Whole-Class Synthesis</h4>
+            
+            <p><strong>Transition:</strong></p>
+            <p>"Time's up for experiments. Let's synthesize what we've learned. Keep your field journals open—you'll write a reflection in a moment."</p>
+
+            <p><strong>Synthesis Questions (choose 2-3 based on time):</strong></p>
+
+            <p><strong>Q1: Pattern Recognition</strong><br>
+            "Looking across all your experiments, when did Alia excel? What types of tasks?"<br>
+            <em>Expected responses: Language processing, explaining concepts, pattern completion, handling typos</em></p>
+
+            <p><strong>Q2: Clear Limitations</strong><br>
+            "When did Alia clearly struggle or fail? What couldn't it do?"<br>
+            <em>Expected responses: Real-time information, personal knowledge, sensory perception, precise calculation with very large numbers</em></p>
+
+            <p><strong>Q3: Connection to Pattern-Matching</strong><br>
+            "We learned in Lesson 1.4 that AI recognizes patterns without understanding meaning. What evidence did you see of that today?"<br>
+            <em>Expected responses: Could process language without truly understanding, sometimes hallucinated plausible-sounding information, handled ambiguity based on patterns</em></p>
+
+            <p><strong>Q4: The Big Question</strong><br>
+            "Based on today's experiments, do you think Alia 'thinks' or 'understands'? Or is it doing something else?"<br>
+            <em>Accept varied responses. Emphasize we're gathering evidence throughout the course.</em></p>
+        </div>
+
+        <div class="teacher-note">
+            <strong>Key Message to Emphasize:</strong>
+            <p>"You've gathered important evidence today. You've seen that AI is impressive at certain tasks—particularly those involving language patterns—but has clear boundaries. It can't access the physical world, doesn't have real-time awareness, and sometimes generates confident-sounding information that's wrong."</p>
+
+            <p>"This is pattern-matching in action. Alia recognizes patterns in text and generates responses that match those patterns. It's not thinking the way humans do, but it's doing something useful and powerful."</p>
+
+            <p>"As you use AI tools—for school, work, or daily life—understanding these boundaries helps you work with AI effectively and recognize when its output needs verification."</p>
+        </div>
+
+        <h3>Field Journal Reflection Assignment</h3>
+
+        <div class="activity">
+            <h4>Individual Reflection (Can be completed in class or as homework)</h4>
+            
+            <p><strong>Display or read the reflection prompts:</strong></p>
+            
+            <p>Write 2-3 paragraphs addressing:</p>
+            <ol>
+                <li><strong>Most Surprising Discovery:</strong> What surprised you most about Alia's capabilities or limitations? Why?</li>
+                <li><strong>Pattern Recognition:</strong> What patterns did you notice? When does AI excel? When does it struggle?</li>
+                <li><strong>Thinking vs. Pattern-Matching:</strong> Based on your experiments, do you think Alia truly "understands" what you're asking, or is it recognizing and responding to patterns? Give specific evidence.</li>
+                <li><strong>Practical Implications:</strong> When would you trust Alia to help you? When would you be skeptical or verify its responses?</li>
+            </ol>
+
+            <p><strong>Grading focus:</strong> Specific examples from experiments, connections to concepts, evidence-based reasoning</p>
+        </div>
+
+        <div class="tip-box">
+            <strong>If finishing as homework:</strong>
+            <p>"Complete your field journal reflection tonight. Use your experiment documentation to support your thinking. This reflection counts as part of your field journal grade for Chapter 1."</p>
+
+            <strong>If students have time to start in class:</strong>
+            <p>"You have 5 minutes to begin your reflection. Focus on getting your main ideas down. You can polish it tonight if needed."</p>
+        </div>
+
+        <h3>Preview Next Lesson</h3>
+
+        <div class="activity">
+            <p><strong>Bridge to Lesson 1.6:</strong></p>
+            <p>"Today you discovered AI's boundaries through systematic experimentation. Next class, we're launching your semester-long creative writing project. You'll work with Alia to develop characters, plot, and story—applying everything you're learning about AI's strengths and limitations. This is where it gets fun!"</p>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>Assessment</h2>
+
+        <h3>Formative Assessment During Lab</h3>
+
+        <p><strong>Observe and note:</strong></p>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Assessment Focus</th>
+                    <th>What to Look For</th>
+                    <th>Intervention if Needed</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Documentation Quality</strong></td>
+                    <td>Are students completing all 5 steps systematically? Is analysis thoughtful?</td>
+                    <td>Review field journal with student, point out where analysis is too brief</td>
+                </tr>
+                <tr>
+                    <td><strong>Scientific Thinking</strong></td>
+                    <td>Do students form predictions before testing? Analyze results?</td>
+                    <td>Model thinking aloud: "Before you test, what do you predict?"</td>
+                </tr>
+                <tr>
+                    <td><strong>Concept Connections</strong></td>
+                    <td>Do students connect discoveries to pattern-matching, hallucination, etc.?</td>
+                    <td>Ask: "How does this connect to what we learned about pattern-matching?"</td>
+                </tr>
+                <tr>
+                    <td><strong>Depth vs. Surface</strong></td>
+                    <td>Are students rushing through or deeply analyzing?</td>
+                    <td>Slow them down: "Let's really dig into what this one experiment reveals"</td>
+                </tr>
+                <tr>
+                    <td><strong>Engagement</strong></td>
+                    <td>Are students genuinely curious or just going through motions?</td>
+                    <td>Find their interest: "What would you really want to know about AI?"</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h3>Field Journal Reflection Grading (1-2-3-4 Point System)</h3>
+
+        <div class="objectives">
+            <p><strong>4 Points - Exceptional:</strong></p>
+            <ul>
+                <li>Detailed, specific examples from multiple experiments</li>
+                <li>Insightful analysis connecting discoveries to theoretical concepts (pattern-matching, hallucination, AI vs. AC)</li>
+                <li>Evidence-based reasoning about whether AI "thinks"</li>
+                <li>Thoughtful discussion of practical implications for AI use</li>
+                <li>Demonstrates deep engagement with scientific process</li>
+            </ul>
+
+            <p><strong>3 Points - Proficient:</strong></p>
+            <ul>
+                <li>Clear examples from experiments</li>
+                <li>Solid analysis making connections to course concepts</li>
+                <li>Reasonable conclusions supported by evidence</li>
+                <li>Addresses all reflection prompts</li>
+                <li>Demonstrates good understanding of AI boundaries</li>
+            </ul>
+
+            <p><strong>2 Points - Developing:</strong></p>
+            <ul>
+                <li>General observations without specific examples</li>
+                <li>Superficial analysis lacking depth</li>
+                <li>Minimal connection to course concepts</li>
+                <li>Incomplete responses to prompts</li>
+                <li>Shows basic understanding but needs development</li>
+            </ul>
+
+            <p><strong>1 Point - Incomplete:</strong></p>
+            <ul>
+                <li>Minimal effort or largely incomplete</li>
+                <li>No specific examples or analysis</li>
+                <li>Does not address prompts meaningfully</li>
+                <li>Little evidence of engagement with experiments</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>Differentiation Strategies</h2>
+
+        <h3>For Students Who Need More Support</h3>
+
+        <ul>
+            <li><strong>Simplified documentation template:</strong> Provide partially filled-in templates for first few experiments</li>
+            <li><strong>Structured pathway:</strong> "Start with Category 1, Test 1. Then move to Category 2, Test 1." Provide clear sequence.</li>
+            <li><strong>Sentence frames for analysis:</strong>
+                <ul>
+                    <li>"This surprised me because..."</li>
+                    <li>"This shows that AI can/cannot..."</li>
+                    <li>"This connects to pattern-matching by..."</li>
+                </ul>
+            </li>
+            <li><strong>Partner work:</strong> Allow students to work with a buddy, conducting experiments together but documenting individually</li>
+            <li><strong>Reduced scope:</strong> "Complete at least 2 experiments per category" instead of expecting comprehensive coverage</li>
+        </ul>
+
+        <h3>For Advanced Students</h3>
+
+        <ul>
+            <li><strong>Design experiments protocol:</strong> "Create your own experiment category. What boundary interests you that we haven't listed?"</li>
+            <li><strong>Meta-analysis:</strong> "Compare your results with 2 classmates. When did you get different responses to the same question? Why might that be?"</li>
+            <li><strong>Hallucination research:</strong> "Systematically try to trigger hallucination. What patterns make AI more likely to hallucinate?"</li>
+            <li><strong>AI comparison:</strong> "If you have access to another AI (ChatGPT, Google Gemini), test the same questions. Do different AIs have different boundaries?"</li>
+            <li><strong>Theoretical connection:</strong> "Write about how your discoveries support or challenge the idea that AI is 'pattern-matching without understanding'"</li>
+        </ul>
+
+        <h3>For English Language Learners</h3>
+
+        <ul>
+            <li><strong>Language category priority:</strong> Category 5 (Language boundaries) becomes especially interesting—ELLs can test Alia in their native language</li>
+            <li><strong>Visual documentation:</strong> Allow diagrams, drawings, or screenshots in addition to written documentation</li>
+            <li><strong>Translation permission:</strong> Students can document in native language, then translate key points</li>
+            <li><strong>Sentence starters provided:</strong> More scaffolding for written reflection</li>
+            <li><strong>Verbal reflection option:</strong> Allow audio recording of reflection instead of written</li>
+        </ul>
+    </div>
+
+    <div class="section">
+        <h2>Troubleshooting Common Issues</h2>
+
+        <div class="warning-box">
+            <h4>Issue 1: Technical Problems with Alia</h4>
+            <p><strong>If Alia is down or not responding:</strong></p>
+            <ul>
+                <li><strong>Backup Plan A:</strong> Have students analyze pre-recorded Alia conversations (you prepare screenshots showing various boundary experiments)</li>
+                <li><strong>Backup Plan B:</strong> Students design experiments and predict results, documenting their hypotheses for testing later</li>
+                <li><strong>Backup Plan C:</strong> Conduct experiments as whole class using your device/screen while students document</li>
+            </ul>
+        </div>
+
+        <div class="warning-box">
+            <h4>Issue 2: Students Racing Through Without Depth</h4>
+            <p><strong>Symptoms:</strong> Many experiments documented but analysis is superficial</p>
+            <p><strong>Solution:</strong></p>
+            <ul>
+                <li>Pause student: "Let's slow down and really analyze this one experiment deeply"</li>
+                <li>Ask probing questions: "What does this tell us about how AI works?"</li>
+                <li>Emphasize quality over quantity: "Five well-documented experiments are better than twenty superficial ones"</li>
+            </ul>
+        </div>
+
+        <div class="warning-box">
+            <h4>Issue 3: Students Just Chatting with Alia</h4>
+            <p><strong>Symptoms:</strong> Engaged with Alia but not documenting systematically</p>
+            <p><strong>Solution:</strong></p>
+            <ul>
+                <li>"I see you're having an interesting conversation. Now turn that into a documented experiment. What did you just test? What did you learn?"</li>
+                <li>Remind them they're scientists, not just users: "Remember, you're investigating boundaries, not just chatting"</li>
+                <li>Check field journal: "Show me your documentation for the last three exchanges"</li>
+            </ul>
+        </div>
+
+        <div class="warning-box">
+            <h4>Issue 4: Student Claims Alia "Lied" or "Broke"</h4>
+            <p><strong>Symptoms:</strong> Student frustrated or confused by unexpected response</p>
+            <p><strong>Solution:</strong></p>
+            <ul>
+                <li>"Interesting! AI doesn't lie—it doesn't have intent. But it can hallucinate or give unexpected responses."</li>
+                <li>"This is valuable data. Document exactly what happened and what it reveals about AI."</li>
+                <li>"Try asking the question differently. Do you get the same response?"</li>
+                <li>Use as teaching moment about pattern-matching variability</li>
+            </ul>
+        </div>
+
+        <div class="warning-box">
+            <h4>Issue 5: Students Finish All Experiments Early</h4>
+            <p><strong>Give them purpose:</strong></p>
+            <ul>
+                <li>"Design three experiments not on the list"</li>
+                <li>"Write a 'boundary report' summarizing your findings for each category"</li>
+                <li>"Compare your results with a classmate—where did you get different responses?"</li>
+                <li>"Start your field journal reflection early and make it exceptional"</li>
+                <li>"Help me prepare examples for the closing discussion—find your most interesting discovery and prepare to share"</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>Connections to Course Themes</h2>
+
+        <h3>This Lab Builds Foundation For:</h3>
+
+        <p><strong>Chapter 2 - How AI Learns:</strong> Students will understand why AI has these boundaries when they learn about training data and pattern recognition mechanisms</p>
+
+        <p><strong>Chapter 3 - Working with AI:</strong> Understanding boundaries is essential for effective prompt engineering and collaboration</p>
+
+        <p><strong>Chapter 5 - Bias:</strong> The same pattern-matching that creates boundaries also creates bias when training data reflects prejudices</p>
+
+        <p><strong>Chapter 6 - High-Stakes Decisions:</strong> Knowing AI boundaries becomes crucial when algorithms make decisions about people's lives</p>
+
+        <p><strong>Chapter 7 - Media Literacy:</strong> Hallucination and knowledge boundaries directly impact AI-generated content credibility</p>
+
+        <h3>Key Concepts Reinforced</h3>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>From Lesson</th>
+                    <th>Concept</th>
+                    <th>How Lab Reinforces It</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>1.1</td>
+                    <td>Different intelligence types have different strengths</td>
+                    <td>Students see Alia excels at language but fails at real-time/sensory tasks</td>
+                </tr>
+                <tr>
+                    <td>1.2</td>
+                    <td>Alia is textual AI (not visual or auditory)</td>
+                    <td>Sensory boundary experiments confirm this directly</td>
+                </tr>
+                <tr>
+                    <td>1.3</td>
+                    <td>First impressions of AI capabilities</td>
+                    <td>Systematic testing deepens and nuances those impressions</td>
+                </tr>
+                <tr>
+                    <td>1.4</td>
+                    <td>Pattern-matching vs. understanding; hallucination</td>
+                    <td>Students observe these concepts in action through experiments</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="section">
+        <h2>Teacher Reflection Questions</h2>
+        
+        <p>After teaching this lab, consider:</p>
+        <ul>
+            <li>What discoveries excited students most? What surprised them?</li>
+            <li>Did students document systematically or need frequent reminders?</li>
+            <li>Which experiment categories generated the deepest thinking?</li>
+            <li>What unexpected AI behaviors occurred? How did I handle them?</li>
+            <li>Did students connect experiments to theoretical concepts from previous lessons?</li>
+            <li>Which students struggled with open-ended exploration? Why?</li>
+            <li>What would I adjust about pacing or structure next time?</li>
+            <li>Are students ready to apply this knowledge to creative writing collaboration in Lesson 1.6?</li>
+        </ul>
+    </div>
+
+    <div class="section" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white;">
+        <h2 style="color: white; border-bottom: 3px solid white;">End of Lesson 1.5 Teacher's Guide</h2>
+        <p style="font-size: 1.1em; margin-top: 20px;"><strong>Next:</strong> Lesson 1.6 - Launching Your Creative Journey (Project Day)</p>
+        <p style="margin-top: 10px;">Students will begin their semester-long creative writing project, applying boundary knowledge to effective AI collaboration.</p>
+    </div>
+
+        </div><!-- End scroll-content -->
+    </div><!-- End page-container -->
+
+</body>
+</html>
